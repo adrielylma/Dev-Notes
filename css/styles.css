@@ -1,0 +1,179 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Helvetica, sans-serif;
+}
+
+body {
+    background-color: #292c29;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #949e94;
+    color: #fff;
+}
+
+#search-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#search-input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background-color: #3e3f3e;
+    font-weight: bold;
+    width: 400px;
+    color: #ddd;
+    outline: none;
+}
+
+#search-input::placeholder {
+    color: #ddd;
+}
+
+#export-notes {
+    padding: 0.4rem;
+    background-color: #3e3f3e;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    width: 130px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#export-notes:hover {
+  background-color: #fff;
+  color: #333;
+}
+
+#add-note-container{
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#note-content {
+    padding: .5rem;
+    border-radius: 8px;
+    border: 1px solid #fff;
+    background-color: transparent;
+    width: 380px;
+    height: 40px;
+    color: #fff;
+    outline: none;
+}
+
+.add-note {
+    padding: 0.5rem;
+    color: #fff;
+    background-color: #3e3f3e;
+    border-radius: 5px;
+    border: 2px solid #000;
+    height: 40px;
+    width: 40px;
+    cursor: pointer;
+}
+
+/* Notas */
+#notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 250px);
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.note {
+  min-height: 200px;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  background-color: #202124;
+  border-radius: 10px;
+  color: #fff;
+  position: relative;
+}
+
+.note textarea {
+  background-color: transparent;
+  resize: none;
+  color: #fff;
+  border: none;
+  height: 100%;
+  outline: none;
+}
+
+.note .bi-pin {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background-color: #333;
+  padding: 5px;
+  border-radius: 3px;
+}
+
+.note:hover > i {
+  opacity: 1;
+}
+
+.note .bi-x-lg,
+.note .bi-file-earmark-plus {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 5px;
+  color: #555;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.note .bi-file-earmark-plus {
+  top: 40px;
+}
+
+.note .bi-x-lg:hover,
+.note .bi-file-earmark-plus:hover {
+  color: #fff;
+}
+
+.note.fixed {
+  background-color: #3c3c3f;
+}
+
+@media(max-width:450px) {
+    
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    #search-container {
+        width: 100%;
+    }
+
+    #search-input {
+        width: 100%;
+    }
+
+    #add-note-container {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    #notes-container {
+        grid-template-columns: repeat(auto-fill, 100%);
+    }
+}
